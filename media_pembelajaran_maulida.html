@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Media Pembelajaran Digital Maulida</title>
+<style>
+  :root{
+    --bg-start: #e9f0ff;
+    --bg-end: #fbe7f7;
+    --card: rgba(255,255,255,0.95);
+    --primary-grad: linear-gradient(135deg,#667eea,#764ba2);
+    --accent:#2c2c54;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;margin:0;color:var(--accent);
+        background: linear-gradient(180deg,var(--bg-start) 0%, var(--bg-end) 100%);}
+  .wrap{max-width:1100px;margin:28px auto;padding:20px}
+  header{display:flex;gap:16px;align-items:center;padding:18px;border-radius:14px;background:rgba(255,255,255,0.6);backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(20,20,50,0.06)}
+  .logo{width:72px;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--primary-grad);color:white;font-weight:700;font-size:20px}
+  .title{flex:1}
+  .title h1{margin:0;font-size:20px}
+  .title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  nav{display:flex;gap:8px;margin-top:18px;justify-content:center}
+  nav button{background:transparent;border:1px solid rgba(44,44,84,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+  nav button.primary{background:var(--primary-grad);color:white;border:none;box-shadow:0 6px 18px rgba(102,126,234,0.18)}
+  main{display:grid;grid-template-columns:1fr 390px;gap:20px;margin-top:22px;padding-bottom:60px}
+  .panel{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(30,30,80,0.05)}
+  .hero{display:flex;gap:18px;align-items:center}
+  .hero-text{flex:1}
+  .hero h2{margin:0;font-size:20px}
+  .hero p{margin:8px 0 0;color:var(--muted)}
+  .hero img{width:180px;border-radius:10px;box-shadow:0 8px 20px rgba(20,20,80,0.08)}
+  .control{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .control button{padding:8px 12px;border-radius:10px;border:none;cursor:pointer}
+  .btn-primary{background:var(--primary-grad);color:white}
+  .btn-ghost{background:transparent;border:1px solid rgba(44,44,84,0.06)}
+  aside.panel{position:sticky;top:28px;height:fit-content}
+  label{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+  input[type="text"],textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9f2;margin-top:6px;font-size:14px}
+  textarea{min-height:100px;resize:vertical}
+  .muted{color:var(--muted);font-size:13px}
+  .center{text-align:center}
+  .hidden{display:none}
+  .card-quiet{background:#fff;border-radius:8px;padding:10px;margin-top:10px;border:1px solid #f0f2fb}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  table th,table td{padding:8px;border-bottom:1px solid #f1f3f8;text-align:left;font-size:14px}
+  .score-box{background:#e8f0fe;padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:700;color:var(--accent)}
+  .footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+  @media (max-width:980px){main{grid-template-columns:1fr;}.hero img{display:none}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">MP</div>
+      <div class="title">
+        <h1>Media Pembelajaran Digital Maulida</h1>
+        <p id="subtitle">Platform interaktif untuk Guru & Murid — siap untuk presentasi lomba</p>
+        <div class="muted" style="margin-top:6px">Peserta: <strong>Maulida</strong></div>
+      </div>
+      <div style="text-align:right">
+        <div class="muted">Status: Siap</div>
+        <div style="margin-top:8px"><button class="btn-ghost" onclick="clearAllStorage()">Bersihkan Data</button></div>
+      </div>
+    </header>
+
+    <nav>
+      <button class="primary" onclick="showHome()">Beranda</button>
+      <button onclick="showRole('guru')">Guru</button>
+      <button onclick="showRole('murid')">Murid</button>
+      <button onclick="showRole('laporan')">Laporan</button>
+    </nav>
+
+    <main>
+      <section id="homePanel" class="panel">
+        <div class="hero">
+          <div class="hero-text">
+            <h2>Selamat datang di Media Pembelajaran Digital</h2>
+            <p class="muted">Aplikasi ringan untuk membuat materi (gambar/PDF/YouTube), absensi, kuis pilihan ganda, dan rekap nilai. Mudah dipakai untuk lomba dan presentasi.</p>
+
+            <div class="control">
+              <button class="btn-primary" onclick="showRole('guru')">Masuk sebagai Guru</button>
+              <button class="btn-primary" onclick="showRole('murid')">Masuk sebagai Murid</button>
+              <button class="btn-ghost" onclick="focusParticipant()">Set Nama Peserta</button>
+            </div>
+
+            <div style="margin-top:14px" class="card-quiet">
+              <div class="muted">Statistik: <span id="statMateri">Materi: -</span> • <span id="statKuis">Kuis: -</span> • <span id="statAbsensi">Absensi: -</span></div>
+            </div>
+          </div>
+          <img src="https://cdn.pixabay.com/photo/2016/03/31/19/56/computer-1299745_1280.png" alt="Belajar">
+        </div>
+
+        <div style="margin-top:18px">
+          <h3 style="margin:0">Preview Materi Terbaru</h3>
+          <div id="previewArea" class="card-quiet center muted">Belum ada materi tersimpan.</div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div id="guruPanel" class="hidden">
+          <h3>Panel Guru</h3>
+          <label>Judul Materi</label>
+          <input id="judulMateri" type="text" placeholder="Contoh: Pengenalan HTML">
+
+          <label>Isi Materi</label>
+          <textarea id="isiMateri" placeholder="Ringkasan atau langkah pembelajaran..."></textarea>
+
+          <label>Link Gambar (opsional)</label>
+          <input id="linkGambar" type="text" placeholder="https://.../image.jpg">
+
+          <label>Link PDF (opsional)</label>
+          <input id="linkPdf" type="text" placeholder="https://.../dokumen.pdf">
+
+          <label>Link YouTube (opsional)</label>
+          <input id="linkYoutube" type="text" placeholder="https://www.youtube.com/watch?v=...">
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn-primary" onclick="simpanMateri()">Simpan Materi</button>
+            <button class="btn-ghost" onclick="previewMateri()">Pratinjau</button>
+          </div>
+
+          <hr style="margin-top:12px">
+
+          <h4>Buat Kuis Pilihan Ganda</h4>
+          <label>Pertanyaan</label>
+          <input id="qPertanyaan" type="text" placeholder="Tulis pertanyaan kuis">
+
+          <label>Pilihan A</label><input id="qA" type="text" placeholder="Pilihan A">
+          <label>Pilihan B</label><input id="qB" type="text" placeholder="Pilihan B">
+          <label>Pilihan C</label><input id="qC" type="text" placeholder="Pilihan C">
+          <label>Pilihan D</label><input id="qD" type="text" placeholder="Pilihan D">
+          <label>Jawaban Benar</label>
+          <select id="qBenar"><option value="">-- pilih --</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn-primary" onclick="tambahSoal()">Tambah Soal</button>
+            <button class="btn-ghost" onclick="simpanKuis()">Simpan Kuis</button>
+          </div>
+
+          <div id="daftarSoal" style="margin-top:12px" class="muted">Belum ada soal.</div>
+
+          <hr style="margin-top:12px">
+
+          <h4>Rekap Nilai</h4>
+          <div id="rekapNilai" class="card-quiet muted">Belum ada nilai.</div>
+        </div>
+
+        <div id="muridPanel" class="hidden">
+          <h3>Panel Murid</h3>
+          <label>Nama (untuk absensi & nilai)</label>
+          <input id="namaMurid" type="text" placeholder="Tulis nama lengkap">
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn-primary" onclick="kirimAbsensi()">Kirim Absensi</button>
+            <button class="btn-ghost" onclick="lihatMateriMurid()">Lihat Materi</button>
+          </div>
+
+          <hr style="margin-top:12px">
+
+          <h4>Kuis Tersedia</h4>
+          <div id="kuisList" class="card-quiet muted">Belum ada kuis.</div>
+
+          <div id="hasilMurid" style="margin-top:12px"></div>
+        </div>
+
+        <div id="laporanPanel" class="hidden">
+          <h3>Laporan & Ekspor</h3>
+          <div class="muted">Data tersimpan di browser (localStorage). Untuk presentasi, simpan file HTML dan pastikan link eksternal valid.</div>
+          <div style="margin-top:12px">
+            <button onclick="exportNilaiCSV()">Ekspor Nilai (CSV)</button>
+            <button class="btn-ghost" onclick="clearAllStorage()">Bersihkan Penyimpanan</button>
+          </div>
+          <hr style="margin-top:12px">
+          <h4>Statistik</h4>
+          <div id="laporanIsi" class="card-quiet muted">Belum ada data.</div>
+        </div>
+
+        <div class="footer">Dibuat oleh Maulida – 2025</div>
+      </aside>
+    </main>
+  </div>
+
+<script>
+// Utilities and storage
+const $ = id => document.getElementById(id);
+function save(key,val){ localStorage.setItem(key, JSON.stringify(val)); }
+function load(key,def){ const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+
+// Load data
+let MATERI = load('mp_maulida_materi', {judul:'', isi:'', gambar:'', pdf:'', youtube:''});
+let KUIS = load('mp_maulida_kuis', []); // { soal, pilihan: {A,B,C,D}, benar }
+let ABSENSI = load('mp_maulida_absensi', []); // [nama]
+let NILAI = load('mp_maulida_nilai', []); // {nama,nilai,tgl}
+
+// Update home stats and preview
+function updateStats(){
+  $('statMateri').textContent = `Materi: ${MATERI.judul ? MATERI.judul : 'Belum'}`;
+  $('statKuis').textContent = `Kuis: ${KUIS.length}`;
+  $('statAbsensi').textContent = `Absensi: ${ABSENSI.length}`;
+  // preview
+  const p = $('previewArea');
+  if(MATERI.judul){
+    let html = `<strong>${MATERI.judul}</strong><div class="muted" style="margin-top:6px">${MATERI.isi}</div>`;
+    if(MATERI.gambar) html += `<div style="margin-top:8px"><img src="${MATERI.gambar}" alt="gambar materi"></div>`;
+    if(MATERI.pdf) html += `<div style="margin-top:8px"><a href="${MATERI.pdf}" target="_blank">Buka PDF materi</a></div>`;
+    if(MATERI.youtube) html += `<div style="margin-top:8px"><em>Video tersedia di panel Materi</em></div>`;
+    p.innerHTML = html;
+  } else { p.innerHTML = 'Belum ada materi tersimpan.'; }
+}
+updateStats();
+
+// Navigation
+function showHome(){ $('homePanel').style.display='block'; $('guruPanel').classList.add('hidden'); $('muridPanel').classList.add('hidden'); $('laporanPanel').classList.add('hidden'); }
+function showRole(role){
+  $('homePanel').style.display='none';
+  if(role==='guru'){ $('guruPanel').classList.remove('hidden'); $('muridPanel').classList.add('hidden'); $('laporanPanel').classList.add('hidden'); renderGuru(); }
+  if(role==='murid'){ $('muridPanel').classList.remove('hidden'); $('guruPanel').classList.add('hidden'); $('laporanPanel').classList.add('hidden'); renderMurid(); }
+  if(role==='laporan'){ $('laporanPanel').classList.remove('hidden'); $('guruPanel').classList.add('hidden'); $('muridPanel').classList.add('hidden'); renderLaporan(); }
+}
+showHome();
+
+// Materi (Guru)
+function simpanMateri(){
+  MATERI.judul = $('judulMateri').value.trim();
+  MATERI.isi = $('isiMateri').value.trim();
+  MATERI.gambar = $('linkGambar').value.trim();
+  MATERI.pdf = $('linkPdf').value.trim();
+  MATERI.youtube = $('linkYoutube').value.trim();
+  save('mp_maulida_materi', MATERI);
+  updateStats();
+  alert('Materi tersimpan.');
+}
+function previewMateri(){
+  const temp = { judul:$('judulMateri').value, isi:$('isiMateri').value, gambar:$('linkGambar').value, pdf:$('linkPdf').value, youtube:$('linkYoutube').value };
+  let html = `<strong>${temp.judul}</strong><div class="muted" style="margin-top:6px">${temp.isi}</div>`;
+  if(temp.gambar) html += `<div style="margin-top:8px"><img src="${temp.gambar}" alt="preview gambar"></div>`;
+  if(temp.pdf) html += `<div style="margin-top:8px"><a href="${temp.pdf}" target="_blank">Buka PDF</a></div>`;
+  if(temp.youtube) html += `<div style="margin-top:8px"><em>Link YouTube: ${temp.youtube}</em></div>`;
+  $('previewArea').innerHTML = html;
+}
+
+// Quiz (Guru)
+function tambahSoal(){
+  const soal = $('qPertanyaan').value.trim();
+  const A = $('qA').value.trim(), B = $('qB').value.trim(), C = $('qC').value.trim(), D = $('qD').value.trim();
+  const benar = $('qBenar').value;
+  if(!soal || !A || !B || !C || !D || !benar){ alert('Lengkapi semua field soal dan pilih jawaban benar'); return; }
+  KUIS.push({ soal, pilihan:{A,B,C,D}, benar });
+  save('mp_maulida_kuis', KUIS);
+  renderSoalList();
+  $('qPertanyaan').value=''; $('qA').value=''; $('qB').value=''; $('qC').value=''; $('qD').value=''; $('qBenar').value='';
+}
+function renderSoalList(){
+  const c = $('daftarSoal');
+  if(KUIS.length===0){ c.innerHTML = '<div class="muted">Belum ada soal.</div>'; return; }
+  let html = '<ol>';
+  KUIS.forEach((q,i)=> html += `<li><strong>${q.soal}</strong><div class="muted">A: ${q.pilihan.A} • B: ${q.pilihan.B} • C: ${q.pilihan.C} • D: ${q.pilihan.D} • Benar: ${q.benar}</div></li>`);
+  html += '</ol>';
+  c.innerHTML = html;
+}
+function simpanKuis(){ if(KUIS.length===0) return alert('Belum ada soal'); save('mp_maulida_kuis', KUIS); updateStats(); alert('Kuis disimpan.'); }
+
+// Rekap nilai (Guru)
+function renderRekapNilai(){
+  const c = $('rekapNilai');
+  if(NILAI.length===0){ c.innerHTML = '<div class="muted">Belum ada nilai.</div>'; return; }
+  let html = '<table><thead><tr><th>Nama</th><th>Nilai</th><th>Tanggal</th></tr></thead><tbody>';
+  NILAI.forEach(n => html += `<tr><td>${n.nama}</td><td>${n.nilai}</td><td>${n.tgl}</td></tr>`);
+  html += '</tbody></table>';
+  c.innerHTML = html;
+}
+
+// Murid
+function renderMurid(){
+  const list = $('kuisList');
+  if(KUIS.length===0){ list.innerHTML = '<div class="muted">Belum ada kuis.</div>'; return; }
+  let html = '<ol>';
+  KUIS.forEach((q,i)=> html += `<li>${q.soal} <button style="margin-left:8px" onclick="startKuis(${i})">Kerjakan</button></li>`);
+  html += '</ol>';
+  list.innerHTML = html;
+}
+function lihatMateriMurid(){
+  if(!MATERI.judul){ alert('Belum ada materi'); return; }
+  let html = `<div><h3>${MATERI.judul}</h3><div class="muted">${MATERI.isi}</div>`;
+  if(MATERI.gambar) html += `<div style="margin-top:10px"><img src="${MATERI.gambar}" alt="gambar materi"></div>`;
+  if(MATERI.pdf) html += `<div style="margin-top:10px"><a href="${MATERI.pdf}" target="_blank">Buka file PDF</a></div>`;
+  if(MATERI.youtube){ const embed = MATERI.youtube.replace('watch?v=','embed/'); html += `<div style="margin-top:10px"><iframe src="${embed}" allowfullscreen></iframe></div>`; }
+  html += '</div>';
+  $('muridContent').innerHTML = html;
+}
+function kirimAbsensi(){
+  const nama = $('namaMurid').value.trim();
+  if(!nama) return alert('Tulis nama terlebih dahulu');
+  ABSENSI.push(nama);
+  save('mp_maulida_absensi', ABSENSI);
+  updateStats();
+  alert('Absensi terkirim. Terima kasih.');
+}
+
+// Kuis flow
+function startKuis(){
+  if(KUIS.length===0) return alert('Belum ada kuis');
+  let html = '<form id="formKuis">';
+  KUIS.forEach((q,i)=>{
+    html += `<div style="margin-bottom:12px"><strong>${i+1}. ${q.soal}</strong><div style="margin-top:6px">`+
+            `<label><input type="radio" name="q${i}" value="A"> A. ${q.pilihan.A}</label><br>`+
+            `<label><input type="radio" name="q${i}" value="B"> B. ${q.pilihan.B}</label><br>`+
+            `<label><input type="radio" name="q${i}" value="C"> C. ${q.pilihan.C}</label><br>`+
+            `<label><input type="radio" name="q${i}" value="D"> D. ${q.pilihan.D}</label></div></div>`;
+  });
+  html += `<div style="text-align:center"><button type="button" onclick="submitKuis()">Kirim Jawaban</button></div></form>`;
+  $('muridContent').innerHTML = html;
+}
+function submitKuis(){
+  const nama = prompt('Masukkan nama lengkap (untuk rekap nilai):');
+  if(!nama) return alert('Nama diperlukan untuk menyimpan nilai.');
+  let benar = 0;
+  KUIS.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel && sel.value === q.benar) benar++;
+  });
+  const nilai = Math.round((benar / KUIS.length) * 100);
+  const rec = { nama, nilai, tgl: new Date().toLocaleString() };
+  NILAI.push(rec);
+  save('mp_maulida_nilai', NILAI);
+  updateStats();
+  alert(`Selesai. Nilai kamu: ${nilai}`);
+  $('hasilMurid').innerHTML = `<div class="score-box">Nilai Terakhir: ${nilai}</div>`;
+}
+
+// Laporan & export
+function renderLaporan(){
+  const out = $('laporanIsi');
+  out.innerHTML = `<div>Materi: ${MATERI.judul || '-'} <br> Jumlah Kuis: ${KUIS.length} <br> Jumlah Absensi: ${ABSENSI.length} <br> Jumlah Nilai: ${NILAI.length}</div>`;
+}
+function exportNilaiCSV(){
+  if(NILAI.length===0) return alert('Belum ada nilai untuk diekspor.');
+  let csv = 'Nama,Nilai,Tanggal\n' + NILAI.map(r=>`${r.nama.replace(/,/g,'')} , ${r.nilai} , ${r.tgl}`).join('\\n');
+  const blob = new Blob([csv], {type:'text/csv'}); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'nilai_murid.csv'; a.click(); URL.revokeObjectURL(url);
+}
+
+// Helpers
+function renderGuru(){ $('judulMateri').value = MATERI.judul; $('isiMateri').value = MATERI.isi; $('linkGambar').value = MATERI.gambar; $('linkPdf').value = MATERI.pdf; $('linkYoutube').value = MATERI.youtube; renderSoalList(); renderRekapNilai(); }
+function renderMurid(){ renderMurid(); renderRekapNilai(); }
+function renderLaporan(){ renderLaporan(); renderRekapNilai(); }
+function renderRekapNilai(){ renderRekapNilai(); }
+
+// Clear storage (for presentation)
+function clearAllStorage(){
+  if(!confirm('Hapus semua data yang tersimpan di browser?')) return;
+  localStorage.removeItem('mp_maulida_materi'); localStorage.removeItem('mp_maulida_kuis'); localStorage.removeItem('mp_maulida_absensi'); localStorage.removeItem('mp_maulida_nilai');
+  MATERI = {judul:'',isi:'',gambar:'',pdf:'',youtube:''}; KUIS=[]; ABSENSI=[]; NILAI=[];
+  updateStats(); renderSoalList(); renderRekapNilai(); alert('Semua data dibersihkan.');
+}
+function focusParticipant(){ const name = prompt('Masukkan nama peserta / tim untuk header:','Maulida'); if(name!==null) document.querySelector('.title strong')?.textContent = name; }
+
+// Initial render
+renderSoalList(); renderRekapNilai(); updateStats();
+</script>
+</body>
+</html>
